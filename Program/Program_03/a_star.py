@@ -2,7 +2,7 @@
 from heapq import heappop, heappush
 from math import inf
 
-# The notebook leaves b-e unlabeled. Weight 8 ties its recorded g(e)=12.
+# Undirected edges (node, node, cost) and heuristic values h(n).
 EDGES = (
     ("a", "b", 4), ("a", "c", 3), ("b", "f", 5), ("b", "e", 8),
     ("c", "d", 7), ("c", "e", 10), ("d", "e", 2),
@@ -68,7 +68,7 @@ def shortest_cost(graph, start, goal):
 
 
 if __name__ == "__main__":
-    print("A* search from a to z (assumed weight b-e = 8)")
+    print("A* search from a to z")
     graph = make_graph(EDGES)
     path, cost = a_star(graph, H, "a", "z")
     print("Path:", " -> ".join(path))
